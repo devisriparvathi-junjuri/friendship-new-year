@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fffaf4">
+    <meta name="description" content="A Little Universe Called Us — An interactive New Year 2027 friendship scrapbook dedicated to FATHIMA.">
+    <title>A Little Universe Called Us ♡ — For FATHIMA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Ambient floating petals & stars layer -->
+    <div class="ambient-layer" aria-hidden="true" id="ambient-layer"></div>
+
+    <!-- Opening Surprise Screen -->
+    <section class="opening-screen" id="opening-screen" aria-label="Opening surprise for FATHIMA">
+      <div class="opening-sparkles" aria-hidden="true">
+        <span class="sparkle sparkle--1">✦</span>
+        <span class="sparkle sparkle--2">♡</span>
+        <span class="sparkle sparkle--3">✧</span>
+        <span class="sparkle sparkle--4">♡</span>
+        <span class="sparkle sparkle--5">✦</span>
+        <span class="sparkle sparkle--6">✿</span>
+      </div>
+
+      <div class="opening-card">
+        <p class="opening-card__handwritten">For Someone Who Made My Ordinary Days Special...</p>
+        <p class="opening-card__subtitle">FATHIMA ♡</p>
+
+        <div class="surprise-envelope" id="surprise-envelope" aria-hidden="true">
+          <div class="surprise-envelope__back"></div>
+          <div class="surprise-envelope__letter">
+            <span class="surprise-envelope__letter-heart">♡</span>
+            <span class="surprise-envelope__letter-line">For FATHIMA</span>
+            <span class="surprise-envelope__letter-line surprise-envelope__letter-line--short">2027</span>
+          </div>
+          <div class="surprise-envelope__front"></div>
+          <div class="surprise-envelope__flap"></div>
+          <div class="surprise-envelope__ribbon">
+            <span class="ribbon-bow">🎀</span>
+          </div>
+        </div>
+
+        <button class="btn-primary opening-btn" id="open-surprise-btn" type="button">
+          <span>Open Your Little Surprise ♡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Persistent Floating Music Control -->
+    <aside class="music-dock" id="music-dock" aria-label="Soundtrack player" hidden>
+      <div class="music-dock__inner">
+        <div class="music-dock__info">
+          <p class="music-dock__eyebrow" id="music-eyebrow">Playing Our Little Soundtrack ♡</p>
+          <p class="music-dock__status" id="music-status" aria-live="polite">Music is paused.</p>
+        </div>
+        <button class="music-toggle" id="music-toggle" type="button" aria-label="Play Sakhiye ♡" aria-pressed="false">
+          <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"></path>
+          </svg>
+          <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5.5A1.5 1.5 0 0 1 8.5 4h1A1.5 1.5 0 0 1 11 5.5v13A1.5 1.5 0 0 1 9.5 20h-1A1.5 1.5 0 0 1 7 18.5v-13Zm6 0A1.5 1.5 0 0 1 14.5 4h1A1.5 1.5 0 0 1 17 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-13Z"></path>
+          </svg>
+          <span id="music-toggle-label">Play Sakhiye ♡</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Scrapbook Experience -->
+    <main class="scrapbook-main" id="main-experience" hidden>
+      <!-- 1. Hero Section -->
+      <header class="hero-section" id="hero">
+        <div class="hero-decor" aria-hidden="true">
+          <span class="hero-doodle hero-doodle--star1">✦</span>
+          <span class="hero-doodle hero-doodle--star2">✧</span>
+          <span class="hero-doodle hero-doodle--heart">♡</span>
+          <span class="hero-doodle hero-doodle--flower">✿</span>
+        </div>
+
+        <div class="container hero-content">
+          <div class="scrapbook-badge">
+            <span>For FATHIMA</span>
+            <span aria-hidden="true">•</span>
+            <span>New Year 2027</span>
+          </div>
+
+          <h1 class="hero-title">A Little Universe Called Us</h1>
+          <p class="hero-subtitle">Some people quietly become a beautiful part of your story.</p>
+
+          <div class="hero-note-card">
+            <span class="washi-tape washi-tape--blush washi-tape--top-center" aria-hidden="true"></span>
+            <p class="hero-supporting">
+              From two neighbours to a thousand little memories. Some friendships don't need everyday conversations to remain special.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#story" id="explore-memories-btn">Explore Our Memories ♡</a>
+            <button class="btn-soft" type="button" id="hero-music-shortcut" aria-label="Play Sakhiye ♡" aria-pressed="false">
+              <span aria-hidden="true">♪</span>
+              <span id="hero-music-label">Play Sakhiye ♡</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. Five Chapters Friendship Timeline -->
+      <section class="section timeline-section" id="story" aria-labelledby="story-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Chapter by Chapter</p>
+            <h2 class="section-title" id="story-heading">Our Friendship Story</h2>
+            <p class="section-subtitle">Five little pages from the story we wrote without even trying.</p>
+          </div>
+
+          <div class="timeline">
+            <!-- Chapter 1 -->
+            <article class="chapter-card chapter-card--1 reveal-item">
+              <span class="washi-tape washi-tape--lavender washi-tape--top-left" aria-hidden="true"></span>
+              <span class="chapter-pill">Chapter 1 — Before You</span>
+              <h3 class="chapter-title">Before You, My World Was Quiet.</h3>
+              <p class="chapter-text">
+                I was always the quiet, introverted girl who preferred staying in her own little world. I never imagined that someone could enter my life and make even the simplest moments feel special.
+              </p>
+              <span class="chapter-annotation" aria-hidden="true">quiet little days ✧</span>
+            </article>
+
+            <!-- Chapter 2 -->
+            <article class="chapter-card chapter-card--2 reveal-item">
+              <span class="washi-tape washi-tape--blush washi-tape--top-right" aria-hidden="true"></span>
+              <span class="chapter-pill">Chapter 2 — And Then Came You</span>
+              <h3 class="chapter-title">Then You Happened.</h3>
+              <p class="chapter-text">
+                Somewhere near the end of 10th class, you slowly became a part of my everyday life. You were not just my neighbour anymore. You became someone I could laugh with, share things with and create memories with.
+              </p>
+              <span class="chapter-annotation" aria-hidden="true">more than a neighbour ♡</span>
+            </article>
+
+            <!-- Chapter 3 -->
+            <article class="chapter-card chapter-card--3 reveal-item">
+              <span class="washi-tape washi-tape--sage washi-tape--top-center" aria-hidden="true"></span>
+              <span class="chapter-pill">Chapter 3 — Our Golden Days</span>
+              <h3 class="chapter-title">The Days That Became Memories.</h3>
+              <p class="chapter-text">
+                Those little outings, eating together, endless conversations, random laughter, silly moments, tears and all those unplanned memories... They might have seemed ordinary at the time, but today they mean so much.
+              </p>
+
+              <div class="memory-chips-grid" aria-label="Our golden day memories">
+                <div class="mini-memory-card mini-memory-card--1">Random outings.</div>
+                <div class="mini-memory-card mini-memory-card--2">Eating together.</div>
+                <div class="mini-memory-card mini-memory-card--3">Laughing for no reason.</div>
+                <div class="mini-memory-card mini-memory-card--4">Sharing secrets.</div>
+                <div class="mini-memory-card mini-memory-card--5">Supporting each other.</div>
+                <div class="mini-memory-card mini-memory-card--6">Creating unforgettable memories.</div>
+              </div>
+            </article>
+
+            <!-- Chapter 4 -->
+            <article class="chapter-card chapter-card--4 reveal-item">
+              <span class="washi-tape washi-tape--peach washi-tape--top-left" aria-hidden="true"></span>
+              <span class="chapter-pill">Chapter 4 — Different Cities, Same Memories</span>
+              <h3 class="chapter-title">Different Cities, Same Little Universe.</h3>
+              <p class="chapter-text">
+                After Intermediate, life took us in different directions. You moved to Vizag for your B.Tech at Andhra University, while I stayed in Kakinada.
+              </p>
+              <p class="chapter-text">
+                Our schedules became different. Life became busier. Sometimes we didn't talk as much as we used to, and sometimes little misunderstandings happened.
+              </p>
+              <p class="chapter-text">
+                But growing up also means understanding that people can be busy building their own dreams while still caring about the people who matter to them.
+              </p>
+              <div class="city-tag-row" aria-hidden="true">
+                <span class="city-tag">Kakinada</span>
+                <span class="city-connector">··· ♡ ···</span>
+                <span class="city-tag">Vizag (Andhra University)</span>
+              </div>
+            </article>
+
+            <!-- Chapter 5 -->
+            <article class="chapter-card chapter-card--5 reveal-item">
+              <span class="washi-tape washi-tape--gold washi-tape--top-right" aria-hidden="true"></span>
+              <span class="chapter-pill">Chapter 5 — What Distance Cannot Change</span>
+              <h3 class="chapter-title">Some People Remain Special, No Matter What.</h3>
+              <p class="chapter-text">
+                We might not share every little update like we once did, but that doesn't make our memories any less beautiful.
+              </p>
+              <p class="chapter-text">
+                I am genuinely grateful that you became a part of my life.
+              </p>
+              <p class="chapter-text">
+                You changed my quiet little world in ways I probably never properly expressed.
+              </p>
+              <p class="chapter-text">
+                No matter how much life changes, I will always be happy that our paths crossed.
+              </p>
+              <p class="chapter-text chapter-text--highlight">
+                You will always have a special place in my story.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Photo Gallery — 12 Little Pieces of Our Forever -->
+      <section class="section gallery-section" id="gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Our Polaroid Album</p>
+            <h2 class="section-title" id="gallery-heading">12 Little Pieces of Our Forever ♡</h2>
+            <p class="section-subtitle">Every picture has a little story that words cannot completely explain.</p>
+            <p class="section-hint">Tap any photo to read its little note or view it full screen.</p>
+          </div>
+
+          <div class="polaroid-grid" id="gallery-grid">
+            <!-- Populated by script.js from SCRAPBOOK_CONFIG.photos -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Little Things I Love About Our Friendship -->
+      <section class="section treasure-section" id="treasures" aria-labelledby="treasure-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Handwritten Notes</p>
+            <h2 class="section-title" id="treasure-heading">Little Things I Will Always Treasure ♡</h2>
+            <p class="section-subtitle">Tap each note card to flip and read what is tucked inside.</p>
+          </div>
+
+          <div class="treasure-grid" id="treasure-grid">
+            <!-- Populated by script.js from SCRAPBOOK_CONFIG.treasureNotes -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. The Heartfelt Letter -->
+      <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">From My Heart</p>
+            <h2 class="section-title" id="letter-heading">A Letter I Never Properly Said Out Loud.</h2>
+            <p class="section-subtitle">Click the envelope below to open and read it.</p>
+          </div>
+
+          <div class="letter-stage">
+            <button
+              class="letter-envelope-btn"
+              id="letter-envelope-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="letter-paper"
+            >
+              <div class="letter-envelope" id="letter-envelope">
+                <div class="letter-envelope__flap"></div>
+                <div class="letter-envelope__body">
+                  <span class="letter-envelope__seal" aria-hidden="true">♡</span>
+                  <span class="letter-envelope__to">For FATHIMA</span>
+                  <span class="letter-envelope__tap">Tap to open letter</span>
+                </div>
+              </div>
+            </button>
+
+            <article class="letter-paper" id="letter-paper" hidden>
+              <div class="letter-paper__floral letter-paper__floral--top" aria-hidden="true">✿ ✧ ♡ ✧ ✿</div>
+              <div class="letter-paper__content" id="letter-content">
+                <p class="letter-salutation">Dear FATHIMA,</p>
+                <p>I don't think I have ever properly told you how much your presence has meant to me.</p>
+                <p>Before you came into my life, I was perfectly comfortable in my own little world. But somehow, you made me experience so many things I would have never imagined.</p>
+                <p>From random outings to eating together, laughing over the silliest things, sharing our thoughts and even crying sometimes, you gave me memories that I will always carry.</p>
+                <p>I know things are different now. We have our own schedules, responsibilities, dreams and different places to be. Sometimes we don't talk as much, but I hope you know that I never stopped valuing what we shared.</p>
+                <p>I miss those simple days sometimes, but I am also happy to see life taking us forward.</p>
+                <p>Thank you for being a part of my journey. Thank you for making so many ordinary days unforgettable.</p>
+                <p>As we enter 2027, I genuinely wish you happiness, good health, success, confidence and all the beautiful opportunities you deserve.</p>
+                <p>I hope this year brings you closer to everything you dream about.</p>
+                <p>And wherever life takes us, I hope we never forget the little universe we created together.</p>
+                <p class="letter-signoff">
+                  With lots of love and gratitude,<br>
+                  <span>Your forever friend ♡</span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Our Friendship Wrapped — 2026 -->
+      <section class="section wrapped-section" id="wrapped" aria-labelledby="wrapped-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Story Recap</p>
+            <h2 class="section-title" id="wrapped-heading">Our Friendship Wrapped — 2026 ♡</h2>
+            <p class="section-subtitle">Swipe or tap through our little highlight reel.</p>
+          </div>
+
+          <div class="wrapped-phone" id="wrapped-stage" role="region" aria-roledescription="carousel" aria-label="Our Friendship Wrapped 2026">
+            <div class="wrapped-progress" id="wrapped-progress" aria-hidden="true"></div>
+
+            <div class="wrapped-slide" id="wrapped-slide">
+              <!-- Populated by script.js -->
+            </div>
+
+            <div class="wrapped-controls">
+              <button class="wrapped-nav-btn" id="wrapped-prev" type="button" aria-label="Previous slide">
+                <span aria-hidden="true">‹</span>
+              </button>
+              <span class="wrapped-counter" id="wrapped-counter">1 / 6</span>
+              <button class="wrapped-nav-btn" id="wrapped-next" type="button" aria-label="Next slide">
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. New Year 2027 Celebration -->
+      <section class="section celebration-section" id="celebration" aria-labelledby="celebration-heading">
+        <canvas class="celebration-canvas" id="celebration-canvas" aria-hidden="true"></canvas>
+
+        <div class="container celebration-content">
+          <p class="section-eyebrow">A New Chapter Begins</p>
+          <h2 class="celebration-heading" id="celebration-heading">HELLO, 2027!</h2>
+          <p class="celebration-subheading">A New Year. New Dreams. More Beautiful Memories.</p>
+
+          <div class="gift-stage">
+            <button
+              class="gift-box-btn"
+              id="gift-box-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="final-wish-card"
+            >
+              <div class="gift-box" id="gift-box">
+                <div class="gift-box__lid">
+                  <span class="gift-box__bow" aria-hidden="true">🎀</span>
+                </div>
+                <div class="gift-box__base">
+                  <span class="gift-box__ribbon-v" aria-hidden="true"></span>
+                  <span class="gift-box__label">Tap to open your 2027 wish ♡</span>
+                </div>
+              </div>
+            </button>
+
+            <article class="final-wish-card" id="final-wish-card" hidden>
+              <span class="washi-tape washi-tape--gold washi-tape--top-center" aria-hidden="true"></span>
+              <div class="final-wish-card__body">
+                <p class="final-wish__salutation">Happy New Year 2027, FATHIMA!</p>
+                <p>May this year bring you happiness, confidence, success, unexpected opportunities and countless reasons to smile.</p>
+                <p>Keep chasing your dreams. I will always be grateful that our paths crossed.</p>
+                <p>Hopefully, somewhere between all our busy days, we create a few more memories together.</p>
+                <p class="final-wish__highlight">Different journeys. Beautiful memories. One friendship. ♡</p>
+              </div>
+            </article>
+          </div>
+
+          <footer class="scrapbook-footer">
+            <p class="footer-note">Made with love, memories and a little bit of nostalgia.</p>
+            <button class="btn-soft" id="replay-btn" type="button">Replay Our Little Universe ♡</button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fullscreen Photo Lightbox -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-caption"
+      hidden
+    >
+      <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox__dialog">
+        <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo viewer">
+          <span aria-hidden="true">✕</span>
+        </button>
+
+        <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous photo">
+          <span aria-hidden="true">‹</span>
+        </button>
+
+        <figure class="lightbox__figure">
+          <div class="lightbox__img-wrap">
+            <img class="lightbox__img" id="lightbox-img" src="" alt="">
+          </div>
+          <figcaption class="lightbox__caption-wrap">
+            <p class="lightbox__caption" id="lightbox-caption"></p>
+            <p class="lightbox__meta" id="lightbox-meta"></p>
+          </figcaption>
+        </figure>
+
+        <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Audio Element (exact existing WhatsApp audio file, no autoplay) -->
+    <audio id="background-music" preload="none" loop>
+      <source src="assets/music/WhatsApp%20Audio%202026-12-29%20at%206.22.58%20PM.mpeg" type="audio/mpeg">
+    </audio>
+  </body>
+</html>
